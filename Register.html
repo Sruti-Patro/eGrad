@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+      }
+      th {
+        background-color: #4caf50;
+        color: white;
+        padding: 15px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border: 2px solid #ddd;
+        text-align: left;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="file"],
+      textarea,
+      select {
+        width: 95%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      input[type="radio"],
+      input[type="checkbox"] {
+        margin-right: 10px;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        background-color: #4caf50;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 10px 5px;
+      }
+      input[type="submit"]:hover,
+      input[type="reset"]:hover {
+        background-color: #45a049;
+      }
+      a {
+        color: #4caf50;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 600px) {
+        table {
+          width: 100%;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="file"],
+        textarea,
+        select {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <a href="./index.html">
+          <img
+            src="./assets/webIcon.png"
+            alt="home"
+            height="50rem"
+            width="50rem"
+          />
+        </a>
+      </div>
+    </nav>
+    <form action="Register.jsp" method="post" enctype="multipart/form-data">
+      <table>
+        <tr>
+          <th colspan="2">Registration Form</th>
+        </tr>
+        <tr>
+          <td><label for="name">Name:</label></td>
+          <td><input type="text" id="name" name="name" /></td>
+        </tr>
+        <tr>
+          <td><label for="id">ID:</label></td>
+          <td><input type="text" id="id" name="id" /></td>
+        </tr>
+        <tr>
+          <td><label for="password">Password:</label></td>
+          <td><input type="password" id="password" name="password" /></td>
+        </tr>
+        <tr>
+          <td><label for="checkPassword">Re-enter Password:</label></td>
+          <td>
+            <input type="password" id="checkPassword" name="checkPassword" />
+          </td>
+        </tr>
+        <tr>
+          <td><label for="email">E-Mail ID:</label></td>
+          <td><input type="text" id="email" name="email" /></td>
+        </tr>
+        <tr>
+          <td><label for="age">Age:</label></td>
+          <td><input type="text" id="age" name="age" /></td>
+        </tr>
+        <tr>
+          <td><label for="gender">Gender:</label></td>
+          <td>
+            <input type="radio" id="male" name="gender" value="male" /> Male
+            <br />
+            <input type="radio" id="female" name="gender" value="female" />
+            Female
+          </td>
+        </tr>
+        <tr>
+          <td><label for="collegeAddress">College Address:</label></td>
+          <td>
+            <textarea id="collegeAddress" name="collegeAddress"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="branch">Branch:</label></td>
+          <td>
+            <select id="branch" name="branch">
+              <option value="na">--Select Branch--</option>
+              <option value="cse">CSE</option>
+              <option value="cst">CST</option>
+              <option value="cen">CEN</option>
+              <option value="ece">ECE</option>
+              <option value="eee">EEE</option>
+              <option value="eie">EIE</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td><label for="technicalSkills">Technical Skills:</label></td>
+          <td>
+            <input type="checkbox" id="c" name="technicalSkills" value="C" /> C
+            <input
+              type="checkbox"
+              id="java"
+              name="technicalSkills"
+              value="Java"
+            />
+            Java
+            <input
+              type="checkbox"
+              id="python"
+              name="technicalSkills"
+              value="Python"
+            />
+            Python
+            <input
+              type="checkbox"
+              id="jsp"
+              name="technicalSkills"
+              value="JSP"
+            />
+            JSP
+          </td>
+        </tr>
+        <tr>
+          <td><label for="resume">Resume Upload:</label></td>
+          <td><input type="file" id="resume" name="resume" /></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="Register" />
+            <input type="reset" value="Reset" />
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">Already a user? <a href="./Login.html">Login</a></td>
+        </tr>
+      </table>
+    </form>
+  </body>
+  <script src="../js/script.js"></script>
+</html>

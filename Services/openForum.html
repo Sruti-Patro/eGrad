@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Openforum | e-GRAD portal</title>
+    <link
+      rel="shortcut icon"
+      href="../assets/webIcon.png"
+      type="image/x-icon"
+    />
+    <style>
+      /* General Styles */
+      body {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Navigation Styles */
+      nav {
+        height: 10vh;
+        background: linear-gradient(to bottom right, #2a976d, #0d5249);
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #ffcc00;
+      }
+
+      nav input[type="text"] {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 4px;
+      }
+
+      /* Body Styles */
+      .body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        background: linear-gradient(to bottom right, #5cb997, #0a5b5c);
+        color: #fff;
+        flex-grow: 1;
+        padding: 2rem;
+        overflow-y: auto;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+      }
+
+      .bodyText {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      .features ul {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0;
+      }
+
+      .features li {
+        margin-bottom: 1rem;
+      }
+
+      .features a {
+        color: #ffcc00;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .features a:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer Styles */
+      footer {
+        background: linear-gradient(to bottom right, #2a976d, #0d5249);
+        color: #fff;
+        text-align: center;
+        padding: 0.5rem;
+        width: 100%;
+        margin-top: auto;
+      }
+
+      footer ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      footer a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: #ffcc00;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../assets/webIcon.png" alt="home" height="50" width="50" />
+        </a>
+      </div>
+      <ul>
+        <li><a href="eExam.html">e-Exam</a></li>
+        <li><a href="openForum.html">Openforum</a></li>
+        <li><a href="eRepository.html">e-Repository</a></li>
+        <li><a href="myWall.html">MyWall</a></li>
+      </ul>
+      <ul>
+        <li><input type="text" placeholder="Search . . ." /></li>
+        <li><a href="#" id="user"></a></li>
+        <li><a href="../Login.html" id="logout" style="display: none;">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Body Section -->
+    <div class="body">
+      <h1>Welcome to the Openforum</h1>
+      <p class="bodyText">
+        Engage in discussions and debates with your peers and faculty members. Share ideas, ask questions, and contribute to a collaborative academic environment.
+      </p>
+
+      <div class="features">
+        <ul>
+          <li><a href="#">Start a New Topic</a></li>
+          <li><a href="#">View Recent Posts</a></li>
+          <li><a href="#">Search Forum</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Address</a></li>
+      </ul>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const username = sessionStorage.getItem('username');
+        const email = sessionStorage.getItem('email');
+  
+        const userElement = document.getElementById("user");
+        const logoutElement = document.getElementById("logout");
+  
+        if (username) {
+          userElement.textContent = username; // Display user's name
+          logoutElement.style.display = "inline"; // Show logout button
+        } else {
+          userElement.textContent = "Login/Register"; // Default text
+          logoutElement.style.display = "none"; // Hide logout if not logged in
+        }
+  
+        // Logout functionality
+        logoutElement.addEventListener("click", () => {
+          sessionStorage.clear(); // Clear session storage
+          window.location.href = "index.html"; // Redirect to login page
+        });
+      });
+    </script>
+  </body>
+</html>

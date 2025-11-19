@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>e-Repository | e-GRAD portal</title>
+    <link
+      rel="shortcut icon"
+      href="../assets/webIcon.png"
+      type="image/x-icon"
+    />
+    <!-- <link rel="stylesheet" href="../css/style.css"> -->
+    <style>
+
+      /* General Styles */
+      body {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh; /* Ensure the body takes at least full height */
+        overflow-x: hidden; /* Prevent horizontal overflow */
+      }
+
+      /* Navigation Styles */
+      nav {
+        height: 10vh;
+        background: linear-gradient(to bottom right, #2a976d, #0d5249);
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      nav li {
+        margin-right: 1rem;
+      }
+
+      nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #ffcc00;
+      }
+
+      nav input[type="text"] {
+        padding: 0.5rem;
+        border: none;
+        border-radius: 4px;
+        outline: none;
+      }
+
+      nav .right-nav {
+        display: flex;
+        align-items: center;
+      }
+
+      nav .right-nav li {
+        display: flex;
+        align-items: center;
+        margin-right: 1rem;
+      }
+
+      nav .right-nav input {
+        margin-right: 1rem;
+      }
+      /* Body Styles */
+      .body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* Align items to the top */
+        text-align: center;
+        flex-grow: 1; /* Allow the body section to grow */
+        background: linear-gradient(to bottom right, #5cb997, #0a5b5c);
+        color: #222427;
+        padding: 2rem;
+        overflow-y: auto; /* Allow scrolling if content overflows vertically */
+        box-sizing: border-box;
+      }
+
+      .header-img {
+        border-radius: 50%;
+        box-shadow: 0 8px 15px rgba(37, 35, 35, 0.396);
+        margin-bottom: 1.5rem;
+      }
+
+      /* Other CSS remains unchanged... */
+
+      h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fff;
+        margin-bottom: 1rem;
+      }
+
+      .bodyText {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        color: #fff;
+      }
+
+      .features {
+        margin-top: 2rem;
+        max-width: 1000px;
+      }
+
+      .features h3 {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #fff;
+        margin-bottom: 1.5rem;
+      }
+
+      .feature-list {
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .feature {
+        background: #ffffffd6;
+        border-radius: 8px;
+        padding: 1rem;
+        flex-basis: 30%;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature h4 {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .feature p {
+        font-size: 1rem;
+        color: #333;
+      }
+
+      @media (max-width: 768px) {
+        .feature-list {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .feature {
+          flex-basis: 100%;
+          margin-bottom: 1rem;
+        }
+      }
+
+      footer {
+        background: linear-gradient(to bottom right, #2a976d, #0d5249);
+        color: #fff;
+        text-align: center;
+        padding: 0.5rem;
+        position: relative;
+        width: 100%;
+        margin-top: auto; /* Push footer to the bottom */
+        box-sizing: border-box; /* Include padding in height calculation */
+      }
+
+      footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 5vh;
+      }
+
+      footer li {
+        margin: 0 1rem;
+      }
+
+      footer a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: #ffcc00;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <a href="../index.html">
+          <img src="../assets/webIcon.png" alt="home" height="50" width="50" />
+        </a>
+      </div>
+      <ul>
+        <li><a href="eExam.html">e-Exam</a></li>
+        <li><a href="openForum.html">Open Forum</a></li>
+        <li><a href="eRepository.html">e-Repository</a></li>
+        <li><a href="myWall.html">MyWall</a></li>
+      </ul>
+      <ul class="right-nav">
+        <li><input type="text" placeholder="Search . . ." /></li>
+        <li><a href="#" id="user"></a></li>
+        <li>
+          <a href="../Login.html" id="logout" style="display: none">Logout</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="body">
+      <div class="header">
+        <img
+          src="../assets/webIcon.png"
+          height="150"
+          width="150"
+          alt="e-GRAD"
+          class="header-img"
+        />
+        <h2>Welcome to the e-Repository</h2>
+        <p class="bodyText">
+          Explore a comprehensive collection of academic resources, including
+          e-books, research papers, project reports, and more. Our platform is
+          designed to provide you with easy access to essential materials to
+          support your academic journey. Whether you’re conducting research,
+          preparing for exams, or seeking reference materials, the e-Repository
+          is your ultimate resource.
+        </p>
+      </div>
+
+      <div class="features">
+        <h3>Key Features</h3>
+        <div class="feature-list">
+          <div class="feature">
+            <h4>Browse by Category</h4>
+            <p>
+              Explore resources categorized by subjects, topics, and academic
+              levels.
+            </p>
+          </div>
+          <div class="feature">
+            <h4>Search Repository</h4>
+            <p>
+              Use our advanced search options to find the exact resources you
+              need.
+            </p>
+          </div>
+          <div class="feature">
+            <h4>Upload a Resource</h4>
+            <p>
+              Contribute to the community by uploading your own academic
+              materials.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Address</a></li>
+      </ul>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const username = sessionStorage.getItem("username");
+        const email = sessionStorage.getItem("email");
+
+        const userElement = document.getElementById("user");
+        const logoutElement = document.getElementById("logout");
+
+        // Check if a user is logged in and update the navbar accordingly
+        if (username) {
+          userElement.textContent = username; // Display user's name instead of Login/Register
+          logoutElement.style.display = "inline"; // Show Logout button
+          userElement.href = "#"; // Remove link from the username for logged-in users
+        } else {
+          userElement.textContent = "Login/Register"; // Show default text
+          logoutElement.style.display = "none"; // Hide Logout if not logged in
+        }
+
+        // Logout functionality
+        logoutElement.addEventListener("click", () => {
+          sessionStorage.removeItem("username"); // Clear the session storage
+          sessionStorage.removeItem("email");
+          window.location.href = "../index.html"; // Redirect to login page
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to e-GRAD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family:Georgia, 'Times New Roman', Times, serif;
+            height: 100vh;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('./assets/preview.jpg'); /* Add a background image URL */
+            background-size: cover;
+            background-position: center;
+            color: rgb(204, 207, 202);
+        }
+        .container {
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 50px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        .btn {
+            background-color: #36a934;
+            color: rgb(195, 218, 192);
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            transition: background-color 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #18511b;
+        }
+        footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to e-GRAD</h1>
+        <p>Your online platform for quizzes, forums, and educational resources</p>
+        <a href="Login.html" class="btn">Login</a>
+        <a href="Register.html" class="btn">Register</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 e-GRAD. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
